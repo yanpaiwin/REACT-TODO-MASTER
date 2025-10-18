@@ -9,11 +9,13 @@ import { useEffect, useState } from "react";
 
 function App() {
 
+  let [todos,setTodos]=useState([]);
+
   useEffect(() => {
     fetch('http://localhost:3001/todos')
     .then(response=>response.json())
     .then(todos=>{
-      console.log(todos)
+      setTodos(todos);
     })
   }, []);
 
@@ -24,7 +26,7 @@ function App() {
 
         <TodoForm />
 
-        <TodoList />
+        <TodoList todos={todos}/>
 
         <CheckAllAndRemaining />
 

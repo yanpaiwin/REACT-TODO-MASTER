@@ -2,12 +2,12 @@
     "todos" : [
         {
             "id": 1,
-            "task": "Buy groceries",
+            "title": "Buy groceries",
             "completed": false
         },
         {
             "id": 2,
-            "task": "Walk the dog",
+            "title": "Walk the dog",
             "completed": false
         } 
     ]

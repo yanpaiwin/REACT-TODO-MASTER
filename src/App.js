@@ -33,6 +33,17 @@ function App() {
     setTodos(prevState=>[...prevState,todo]);
   };
 
+  let deleteTodo=(todoId)=>{
+    //delete data at server side
+
+    //delete data at client side
+    setTodos(prevState=>{
+      return prevState.filter(todo=>{
+        return todo.id!==todoId;
+      })
+    })
+  }
+
   return (
     <div className="todo-app-container">
       <div className="todo-app">
@@ -40,7 +51,7 @@ function App() {
 
         <TodoForm addTodo={addTodo}/>
 
-        <TodoList todos={todos}/>
+        <TodoList todos={todos} deleteTodo={deleteTodo}/>
 
         <CheckAllAndRemaining />
 

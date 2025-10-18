@@ -1,6 +1,7 @@
 import React from 'react'
 
-export default function Todo({todo}) {
+export default function Todo({todo,deleteTodo}) {
+   
   return (
     <li className="todo-item-container">
           <div className="todo-item">
@@ -8,7 +9,7 @@ export default function Todo({todo}) {
             <span className={`todo-item-label ${todo.completed ? 'line-through' : ''}`}>{todo.title}</span>
             {/* <input type="text" className="todo-item-input" value="Finish React Series" /> */}
           </div>
-          <button className="x-button">
+          <button className="x-button" onClick={()=>deleteTodo(todo.id)}>
             <svg
               className="x-button-icon"
               fill="none"

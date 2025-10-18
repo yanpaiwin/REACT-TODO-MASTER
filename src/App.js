@@ -35,6 +35,9 @@ function App() {
 
   let deleteTodo=(todoId)=>{
     //delete data at server side
+    fetch(`http://localhost:3001/todos/${todoId}`,{
+      method: 'DELETE'
+    })
 
     //delete data at client side
     setTodos(prevState=>{

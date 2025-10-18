@@ -6,23 +6,8 @@
       "completed": false
     },
     {
-      "id": "2",
-      "title": "Walk the dog",
-      "completed": true
-    },
-    {
       "id": "1760759593818",
       "title": "Go to work",
-      "completed": false
-    },
-    {
-      "id": "1760759601160",
-      "title": "Go to school",
-      "completed": false
-    },
-    {
-      "id": "1760771101466",
-      "title": "new one",
       "completed": false
     }
   ]

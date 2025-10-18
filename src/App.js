@@ -19,12 +19,19 @@ function App() {
     })
   }, []);
 
+  let addTodo=(todo)=>{
+    //update data at server side
+
+    //update data at client side
+    setTodos(prevState=>[...prevState,todo]);
+  };
+
   return (
     <div className="todo-app-container">
       <div className="todo-app">
         <h2>Todo App</h2>
 
-        <TodoForm />
+        <TodoForm addTodo={addTodo}/>
 
         <TodoList todos={todos}/>
 

@@ -21,6 +21,13 @@ function App() {
 
   let addTodo=(todo)=>{
     //update data at server side
+    fetch('http://localhost:3001/todos',{
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(todo)
+    })
 
     //update data at client side
     setTodos(prevState=>[...prevState,todo]);

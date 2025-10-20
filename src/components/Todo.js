@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-export default function Todo({todo,deleteTodo}) {
+export default function Todo({todo,deleteTodo,updateTodo}) {
    
   let [isEdit,setisEdit]=useState(false);
   let [title,setTitle]=useState(todo.title);
@@ -8,7 +8,14 @@ export default function Todo({todo,deleteTodo}) {
   let updateTodoHandler=(e)=>{
     e.preventDefault(); 
 
-    console.log("update tooo")
+    let updatedTodo={
+      id : todo.id,
+      title,
+      completed: todo.completed
+    }
+
+    updateTodo(updatedTodo);
+    setisEdit(false);
   }
 
   return (

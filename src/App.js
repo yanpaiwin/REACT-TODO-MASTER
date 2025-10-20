@@ -47,7 +47,21 @@ function App() {
     })
   }
 
+  let updateTodo=(todo)=>{
+    //update at server side
+
+    //update at client side
+    setTodos(prevState=>{
+      return prevState.map(t=>{
+        if(t.id===todo.id){
+          return todo;
+        }
+        return t;
+      })
+    })
+      
   
+  }
 
   return (
     <div className="todo-app-container">
@@ -56,7 +70,7 @@ function App() {
 
         <TodoForm addTodo={addTodo}/>
 
-        <TodoList todos={todos} deleteTodo={deleteTodo}/>
+        <TodoList todos={todos} deleteTodo={deleteTodo} updateTodo={updateTodo}/>
 
         <CheckAllAndRemaining />
 

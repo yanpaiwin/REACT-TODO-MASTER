@@ -2,12 +2,17 @@
   "todos": [
     {
       "id": "1",
-      "title": "Buy groceries",
+      "title": "Buy Apple",
       "completed": false
     },
     {
       "id": "1760759593818",
       "title": "Go to work",
+      "completed": false
+    },
+    {
+      "id": "1760946856768",
+      "title": "Update data",
       "completed": false
     }
   ]

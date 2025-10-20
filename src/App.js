@@ -49,6 +49,14 @@ function App() {
 
   let updateTodo=(todo)=>{
     //update at server side
+    fetch(`http://localhost:3001/todos/${todo.id}`,{
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(todo)
+    })
+
 
     //update at client side
     setTodos(prevState=>{

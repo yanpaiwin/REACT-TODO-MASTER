@@ -67,9 +67,9 @@ function App() {
         return t;
       })
     })
-      
-  
   }
+  
+  let remainingCount=todos.filter(t=>!t.completed).length;
 
   return (
     <div className="todo-app-container">
@@ -80,7 +80,7 @@ function App() {
 
         <TodoList todos={todos} deleteTodo={deleteTodo} updateTodo={updateTodo}/>
 
-        <CheckAllAndRemaining />
+        <CheckAllAndRemaining remainingCount={remainingCount}/>
 
         <div className="other-buttons-container">
           <TodoFilters />

@@ -3,12 +3,12 @@
     {
       "id": "1",
       "title": "Buy Apple",
-      "completed": false
+      "completed": true
     },
     {
       "id": "1760759593818",
       "title": "Go to work",
-      "completed": false
+      "completed": true
     },
     {
       "id": "1760946856768",

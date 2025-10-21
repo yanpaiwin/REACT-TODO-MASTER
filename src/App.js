@@ -5,7 +5,7 @@ import TodoList from "./components/TodoList.js";
 import CheckAllAndRemaining from "./components/CheckAllAndRemaining.js";
 import TodoFilters from "./components/TodoFilters.js";
 import ClearCompletedBtn from "./components/ClearCompletedBtn.js";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 function App() {
   let [todos, setTodos] = useState([]);
@@ -99,6 +99,18 @@ function App() {
     });
   };
 
+  let filterBy=useCallback((filter)=>{
+    if (filter==='All') {
+      setFilteredTodo(todos)
+    }
+    if (filter==='Active') {
+      setFilteredTodo(todos.filter(t=>!t.completed))
+    }
+    if (filter==='Completed') {
+      setFilteredTodo(todos.filter(t=>t.completed))
+    }
+  },[todos])
+
   return (
     <div className="todo-app-container">
       <div className="todo-app">
@@ -118,7 +130,7 @@ function App() {
         />
 
         <div className="other-buttons-container">
-          <TodoFilters />
+          <TodoFilters filterBy={filterBy}/>
 
           <ClearCompletedBtn clearCompleted={clearCompleted} />
         </div>

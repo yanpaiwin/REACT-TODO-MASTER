@@ -1,8 +1,12 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
-export default function TodoFilters() {
+export default function TodoFilters({filterBy}) {
 
   let [filter,setFilter]=useState('All');
+
+  useEffect(()=>{
+    filterBy(filter)
+  },[filter,filterBy])
 
   return (
     <div>

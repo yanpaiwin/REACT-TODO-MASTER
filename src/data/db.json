@@ -1,3 +1,14 @@
 {
-  "todos": []
+  "todos": [
+    {
+      "id": "1761010804843",
+      "title": "Buy apple",
+      "completed": false
+    },
+    {
+      "id": "1761010823518",
+      "title": "appointment with doctor",
+      "completed": true
+    }
+  ]
 }

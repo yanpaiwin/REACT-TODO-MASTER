@@ -8,83 +8,93 @@ import ClearCompletedBtn from "./components/ClearCompletedBtn.js";
 import { useEffect, useState } from "react";
 
 function App() {
-
-  let [todos,setTodos]=useState([]);
+  let [todos, setTodos] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:3001/todos')
-    .then(response=>response.json())
-    .then(todos=>{
-      setTodos(todos);
-    })
+    fetch("http://localhost:3001/todos")
+      .then((response) => response.json())
+      .then((todos) => {
+        setTodos(todos);
+      });
   }, []);
 
-  let addTodo=(todo)=>{
+  let addTodo = (todo) => {
     //update data at server side
-    fetch('http://localhost:3001/todos',{
-      method: 'POST',
+    fetch("http://localhost:3001/todos", {
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json'
+        "Content-Type": "application/json",
       },
-      body: JSON.stringify(todo)
-    })
+      body: JSON.stringify(todo),
+    });
 
     //update data at client side
-    setTodos(prevState=>[...prevState,todo]);
+    setTodos((prevState) => [...prevState, todo]);
   };
 
-  let deleteTodo=(todoId)=>{
+  let deleteTodo = (todoId) => {
     //delete data at server side
-    fetch(`http://localhost:3001/todos/${todoId}`,{
-      method: 'DELETE'
-    })
+    fetch(`http://localhost:3001/todos/${todoId}`, {
+      method: "DELETE",
+    });
 
     //delete data at client side
-    setTodos(prevState=>{
-      return prevState.filter(todo=>{
-        return todo.id!==todoId;
-      })
-    })
-  }
+    setTodos((prevState) => {
+      return prevState.filter((todo) => {
+        return todo.id !== todoId;
+      });
+    });
+  };
 
-  let updateTodo=(todo)=>{
+  let updateTodo = (todo) => {
     //update at server side
-    fetch(`http://localhost:3001/todos/${todo.id}`,{
-      method: 'PATCH',
+    fetch(`http://localhost:3001/todos/${todo.id}`, {
+      method: "PATCH",
       headers: {
-        'Content-Type': 'application/json'
+        "Content-Type": "application/json",
       },
-      body: JSON.stringify(todo)
-    })
-
+      body: JSON.stringify(todo),
+    });
 
     //update at client side
-    setTodos(prevState=>{
-      return prevState.map(t=>{
-        if(t.id===todo.id){
+    setTodos((prevState) => {
+      return prevState.map((t) => {
+        if (t.id === todo.id) {
           return todo;
         }
         return t;
-      })
-    })
-  }
+      });
+    });
+  };
 
-  let remainingCount=todos.filter(t=>!t.completed).length;
+  let remainingCount = todos.filter((t) => !t.completed).length;
 
-  let checkAll=()=>{
+  let checkAll = () => {
     //server
-    todos.forEach(t=>{
-      t.completed=true;
-      updateTodo(t)
-    })
+    todos.forEach((t) => {
+      t.completed = true;
+      updateTodo(t);
+    });
 
     //client
-    setTodos(prevState=>{
-      return prevState.map(t=>{
-        return {...t,completed:true}
-      })
-    })
-    
+    setTodos((prevState) => {
+      return prevState.map((t) => {
+        return { ...t, completed: true };
+      });
+    });
+  };
+
+  let clearCompleted = () => {
+    //server
+    todos.forEach((t) => {
+      if(t.completed)
+        deleteTodo(t.id)
+    });
+
+    //client
+    setTodos((prevState) => {
+      return prevState.filter((t) => !t.completed);
+    });
   };
 
   return (
@@ -92,17 +102,23 @@ function App() {
       <div className="todo-app">
         <h2>Todo App</h2>
 
-        <TodoForm addTodo={addTodo}/>
+        <TodoForm addTodo={addTodo} />
 
-        <TodoList todos={todos} deleteTodo={deleteTodo} updateTodo={updateTodo}/>
+        <TodoList
+          todos={todos}
+          deleteTodo={deleteTodo}
+          updateTodo={updateTodo}
+        />
 
-        <CheckAllAndRemaining remainingCount={remainingCount} checkAll={checkAll}/>
+        <CheckAllAndRemaining
+          remainingCount={remainingCount}
+          checkAll={checkAll}
+        />
 
         <div className="other-buttons-container">
           <TodoFilters />
 
-          <ClearCompletedBtn />
-        
+          <ClearCompletedBtn clearCompleted={clearCompleted} />
         </div>
       </div>
     </div>

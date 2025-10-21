@@ -73,6 +73,10 @@ function App() {
 
   let checkAll=()=>{
     //server
+    todos.forEach(t=>{
+      t.completed=true;
+      updateTodo(t)
+    })
 
     //client
     setTodos(prevState=>{

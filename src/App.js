@@ -9,12 +9,14 @@ import { useEffect, useState } from "react";
 
 function App() {
   let [todos, setTodos] = useState([]);
+  let [filteredTodo,setFilteredTodo]=useState(todos);
 
   useEffect(() => {
     fetch("http://localhost:3001/todos")
       .then((response) => response.json())
       .then((todos) => {
         setTodos(todos);
+        setFilteredTodo(todos);
       });
   }, []);
 
@@ -105,7 +107,7 @@ function App() {
         <TodoForm addTodo={addTodo} />
 
         <TodoList
-          todos={todos}
+          todos={filteredTodo}
           deleteTodo={deleteTodo}
           updateTodo={updateTodo}
         />
